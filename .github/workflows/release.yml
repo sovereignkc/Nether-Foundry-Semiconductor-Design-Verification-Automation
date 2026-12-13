@@ -1,0 +1,51 @@
+name: Noether Foundry Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    env:
+      MPLBACKEND: Agg
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate software
+        run: |
+          python -m ruff check src tests
+          python -m pytest -v
+
+      - name: Generate engineering outputs
+        run: |
+          mkdir -p layouts reports
+          python -m src.generate
+          python -m src.report
+
+      - name: Package release
+        run: |
+          zip -r noether-foundry-results.zip layouts reports
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            noether-foundry-results.zip \
+            --generate-notes

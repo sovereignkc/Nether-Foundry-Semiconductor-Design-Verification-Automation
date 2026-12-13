@@ -1,0 +1,46 @@
+name: Noether Foundry CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    env:
+      MPLBACKEND: Agg
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Ruff
+        run: python -m ruff check src tests
+
+      - name: Run regression tests
+        run: python -m pytest -v
+
+      - name: Generate semiconductor layouts
+        run: |
+          mkdir -p layouts reports
+          python -m src.generate
+
+      - name: Run batch verification
+        run: python -m src.report
+
+      - name: Upload engineering outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-results
+          path: |
+            layouts/
+            reports/
