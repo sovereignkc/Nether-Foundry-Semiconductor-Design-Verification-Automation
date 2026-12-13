@@ -165,6 +165,4 @@ def visualize_violations(path, min_width=100, min_spacing=100):
 if __name__ == "__main__":
     generate_layout()
     generate_complex_layout()
-    visualize_layout("layouts/metal.gds")
-    visualize_layout("layouts/complex.gds")
-    print("Layout generated successfully.")
+    print("Layouts generated successfully.")
