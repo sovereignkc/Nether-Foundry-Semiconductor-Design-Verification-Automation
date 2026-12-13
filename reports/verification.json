@@ -1,0 +1,16 @@
+[
+    {
+        "file":"layouts\/complex.gds",
+        "width_violations":1,
+        "spacing_violations":19,
+        "passed":false,
+        "total_violations":20
+    },
+    {
+        "file":"layouts\/metal.gds",
+        "width_violations":0,
+        "spacing_violations":1,
+        "passed":false,
+        "total_violations":1
+    }
+]
